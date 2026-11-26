@@ -25,15 +25,17 @@ Use the shuttle’s mux map to find these four pins on the board.
 | `ua[2]` | AOUT | Buffered analogue output |
 | `ua[3]` | STIM | Stimulus input |
 
-Use hex `UI/UIO` words. Connect ground and select the mux with VDPWR,
-R, H and STIM at zero. Hold `clk`, `ena` and `rst_n` low. Preset `00/00`.
-Keep the leads connected. Start the VDPWR ramp, then bring R to 0.400 V,
-H to 0.420 V and STIM to 0.400 V during the ramp.
+1. Connect ground, buffered AOUT and the R, H and STIM sources set to
+   0 V. Power the board (1.800 V VDPWR). Hold project `rst_n` and `clk`
+   low and set `UI/UIO` to `00/00` (hex).
+2. With the three sources at zero and reset low, select and enable this
+   project. This closes its four analogue switches. Let tile power settle.
+3. With reset still low, ramp R and STIM to 0.400 V and H to 0.420 V
+   together. Check loaded voltages and currents, then release reset at `00/00`.
 
-Check loaded voltages and supply currents. Release reset, then enable at
-`00/00`. For reads, raise H to 1.000 V. Between modes, park STIM at
-0.400 V and use `00/00` to open AOUT and turn off delivery. Let each
-selection settle.
+Use H = 1.000 V for reads. Between modes, park STIM at 0.400 V and select
+`00/00` to open AOUT and stop delivery. At shutdown, finish discharge,
+assert reset at `00/00` and ramp R, H and STIM to zero before deselecting.
 
 ### Read both standalone cells before programming
 
@@ -61,16 +63,16 @@ are still unknown.
 
 ### Test a powered I write
 
-Start with matched, repeatable E and I reads. Keep power on and return H to
-0.420 V at `00/00`. Select I ADD with `00/08`. Ramp H to 1.750 V in
-1 ms, hold for 2.2 ms and ramp back in 1 ms. Hold `00/08` for another
-2.2 ms to discharge, then release to `00/00`. In the matched sham, use
-the same timing with H held at 0.420 V. Return H to the read level.
-Read both cells as soon as settled and again after a declared powered
-dwell. Record each delay from the end of the plateau or its sham equivalent.
-Compare changes against sham and use untouched E to check for disturb.
-A null bounds the change still present at the read. Leave E ADD and
-shared erase off.
+After matched E and I baseline reads, park H at 0.420 V at `00/00`.
+**Limit H current to 50 µA in either direction.** Select I ADD (`00/08`).
+Ramp H to 1.750 V in 1 ms, hold for 2.2 ms and return to park in 1 ms.
+If H reaches the limit, return early and mark the shot current-limited.
+Keep `00/08` selected through the return and for 2.2 ms at park, then
+release to `00/00`. For the sham, hold H at park with identical timing.
+Return H to 1.000 V. Read both cells once settled and after a declared
+powered dwell. Time each read from the plateau end or its sham equivalent.
+Subtract the sham change and check untouched E for disturb. A null bounds
+the change surviving to that read. Leave E ADD and shared erase off.
 
 ### Test the receiver and network
 

@@ -45,8 +45,10 @@ The board supplies 1.800 V on VDPWR and provides VGND.
 
 ## How to test
 
-Start with the sources connected at zero. Establish powered park and
-calibrate AOUT with the measured STIM current difference between CAL on
+On the powered board, hold project reset low and set `UI/UIO` to `00/00`.
+Enable the project with R, H and STIM at 0 V. This also connects its
+analogue pins. Ramp to park, check the loaded voltages, then release reset.
+Calibrate AOUT with the measured STIM current difference between CAL on
 and blank. The modeled AOUT load is 100 MΩ in parallel with 24 pF.
 
 1. **Soma.** Stimulate the receiving soma directly and watch the membrane
