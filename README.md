@@ -36,7 +36,7 @@ with the same stimulus that makes it fire under excitation alone.
 | --- | --- | --- |
 | `ua[0]` | R | 0.400 V supply for the neural circuit |
 | `ua[1]` | H | Reference and programming input. Use 0.420 V at park and 1.000 V for readout. |
-| `ua[2]` | AOUT | Buffered analogue output for a high-impedance scope |
+| `ua[2]` | AOUT | Analogue readout. Use a bench buffer before the cable. |
 | `ua[3]` | STIM | Input for an external stimulus pulse |
 
 Use the shuttle’s mux map to find the corresponding board connectors.
@@ -45,17 +45,22 @@ The board supplies 1.800 V on VDPWR and provides VGND.
 
 ## How to test
 
+Start with the sources connected at zero. Establish powered park and
+calibrate AOUT with the measured STIM current difference between CAL on
+and blank. The modeled AOUT load is 100 MΩ in parallel with 24 pF.
+
 1. **Soma.** Stimulate the receiving soma directly and watch the membrane
    voltage rise and reset.
 2. **Soma and axon.** Repeat the stimulus with AOUT switched to the axon
    to see the outgoing spike.
-3. **Excitatory synapse.** Stimulate the standalone excitatory cell and
-   use the calibrated readout to measure the positive current.
-4. **Inhibitory synapse.** Repeat with the standalone inhibitory cell
-   to measure the negative current.
-5. **Connected network.** Send the same pulse with both sources off,
-   with excitation alone, and with excitation and inhibition together.
-   Compare the receiver's response.
+3. **Excitatory synapse.** Read the standalone cell with STIM active
+   and inactive before any write. Look for positive current.
+4. **Inhibitory synapse.** Repeat for the standalone inhibitory cell.
+   Look for negative current. Use both baselines for the powered I
+   pulse and sham experiment.
+5. **Connected network.** Compare both sources off, excitation alone,
+   inhibition alone and both together. Establish repeatable receiver
+   firing with excitation alone before testing suppression.
 
 AOUT shows one signal at a time. The [datasheet bench steps](docs/info.md#how-to-test)
 give the settings for each experiment.
