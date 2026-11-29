@@ -2,12 +2,12 @@ project:
   title: "Analogue SNN Building Blocks"
   author: "Myles Bell"
   discord: ""
-  description: "Analogue neurons, synapses and a spiking network"
+  description: "Analogue spiking network with inhibitory injection and individually addressed erase plates"
   language: "Analog"
   clock_hz: 0
   tiles: "1x2"
   analog_pins: 4
-  uses_vapwr: false
+  uses_vapwr: true
   top_module: "tt_um_mylesbell_snn"
   source_files:
     - "project.v"
@@ -32,9 +32,9 @@ pinout:
   uio[0]: "E_READ"
   uio[1]: "I_READ"
   uio[2]: "E_ADD"
-  uio[3]: "I_ADD"
+  uio[3]: "I_ADD (clk high opens the injector park)"
   uio[4]: "STIM_TO_VI"
-  uio[5]: "ERASE"
+  uio[5]: "ERASE (clk low selects I, high selects E)"
   uio[6]: "POS or request positive source drive in network mode"
   uio[7]: "NEG"
   ua[0]: "R"
