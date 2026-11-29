@@ -27,22 +27,27 @@ Use the shuttle’s mux map to find these four pins on the board.
 
 This STAR02 NOR4 candidate uses the 1×2 VAPWR template. The board supplies
 1.800 V on VDPWR and 3.300 V on VAPWR. Verify the mask and board pin mapping
-before connecting the sources. All three programming modes are on hold
-pending the final bench decision.
+before connecting the sources. E FN erase and I HEI ADD are supervised
+single-pulse experiments after startup and readback commissioning.
+I FN erase is held. All three formal C8 dispositions remain held.
 
 1. Start with the tile deselected, reset asserted, clock low, UI/UIO at
-   `00/00` and R, H and STIM at zero. The project enable also operates the
-   analogue switches and local power headers.
+   `00/00` and R, H and STIM at zero. Enable with both global supplies
+   stable. Keep reset asserted through rail settling and the R/H park
+   ramp. The project enable operates the analogue switches and local
+   power headers. The nominal cold-enable model stopped before the
+   first read. Verify steady rails and both signed reads on the board.
 2. For the room-temperature read study, loaded R and active STIM are near
    0.400 V. H parks at 0.400 V and reads at 1.000 V. Calibrate AOUT with
    a blank and current references of both signs. Read each cell separately
    and record both baselines before interpreting any change.
-3. The E erase simulation uses high clock to select the E address and a
-   1.650 V H pulse with **±50 µA source/sink compliance**. Clock low
-   selects the I erase address. Reset, erase release, read admission and
-   discharge timing are part of the experiment. The candidate bench card
-   records the timed sequence, read apertures and outstanding power and
-   device-stress checks. Physical charge transfer remains to be measured.
+3. After both reads and a no-high sham are stable, use the timed sequence
+   for one E FN erase or I HEI ADD shot. The H commands are 1.650 V and
+   2.200 V respectively, each with **±50 µA source/sink compliance**.
+   Follow the card's reset, discharge and readback order. The I HEI
+   return tapers the final 20 mV of STIM over 80 µs, then waits 100 µs
+   at ground before H park. Check both cells after the shot. Physical
+   charge-transfer rate and repeated-use reliability remain open.
 
 [STAR02 mask identity and experimental bench card](STAR02-BENCH.md)
 
@@ -52,9 +57,10 @@ First compare quiet `41/00`, `42/00` with direct drive `41/40`, `42/40`.
 Read membrane and axon on separate shots. Then observe the receiver axon
 with both sources off (`53/00`), E only (`57/40`), I only (`5B/40`) and
 both on (`5F/40`). Try STIM from 0.400 V down to 0.153 V with a 7 µs
-fall and 4 µs return. On the earlier STAR02 layout the modeled 19 µs primer
-followed by a 150 µs plateau gave the firing and inhibition controls.
-Recheck the firing width on this revision. Match the pulse, load and recovery time.
+fall and 4 µs return. The exact STAR02 mask passed the 19 µs primer and
+150 µs firing and inhibition comparison on the finite contact-board
+model. The installed shuttle boundary remains a commissioning check.
+Match the pulse, load and recovery time.
 Establish repeatable E-only firing before scoring suppression. A quiet
 receiver leaves source firing, weights, timing and receiver threshold
 ambiguous.
