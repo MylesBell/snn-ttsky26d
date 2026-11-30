@@ -18,6 +18,23 @@ jobs:
         run: |
           echo TOP_MODULE=`yq '.project.top_module' info.yaml` | tee $GITHUB_OUTPUT
 
+      - name: Install KLayout for the foundry checks
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y klayout
+
+      - name: Check foundry HVI and diffusion/tap widths
+        env:
+          TOP_MODULE: ${{ steps.top_module.outputs.TOP_MODULE }}
+        run: python3 -B .github/scripts/foundry_width.py "gds/${TOP_MODULE}.gds" foundry-width --top "$TOP_MODULE"
+
+      - name: Save the foundry width reports
+        if: always() && hashFiles('foundry-width/*') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: foundry-width
+          path: foundry-width/
+
       - name: Create and publish the GDS artifact
         uses: TinyTapeout/tt-gds-action/custom_gds@ttsky26d
         with:

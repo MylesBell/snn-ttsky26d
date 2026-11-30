@@ -1,10 +1,12 @@
 # STAR02 four-pad bench handoff
 
-Submission candidate `d121a48b323d651fcc53f69d7ef533dcb0895cf1`.
-GDS SHA-256 `adbb43a870ff832a3ac05ad6b66344fd2726addb348e27141f67c25429542290`.
-Settings come from SKY130A foundry models at TT and 25 °C. The owner
-selects the submission. The bench scope is supervised single pulses
-with both rails held on.
+Release GDS SHA-256 `8a1a87d02fa10f5f159e1ea7c1047f4e15a7f51e1762572083a51e9ff26b97a3`.
+The [foundry width repair](FOUNDRY-WIDTH.md) has local physical checks.
+Bench settings come from SKY130A foundry models at TT and 25 °C on
+`d121a48b323d651fcc53f69d7ef533dcb0895cf1`, GDS
+`adbb43a870ff832a3ac05ad6b66344fd2726addb348e27141f67c25429542290`.
+The owner selects the submission. The bench scope is supervised single
+pulses with both rails held on.
 
 | Mode | Bench disposition |
 | --- | --- |

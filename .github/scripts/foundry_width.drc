@@ -1,0 +1,6 @@
+# ChipFoundry supplemental checks for TTSKY26d, issue #1.
+source($input, $top_cell)
+report("TTSKY26d foundry widths", $report)
+
+input(75, 20).width(0.84.um).output("hvi.width", "HVI width < 0.84um")
+(input(65, 20) + input(65, 44)).width(0.17.um).output("cfom.width", "CFOM width < 0.17um")
